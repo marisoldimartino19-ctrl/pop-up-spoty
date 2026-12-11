@@ -56,14 +56,15 @@ const COMP=[{k:'solo',l:'Da solo/a',d:'Mi perdo tra le stazioni',i:'user'},{k:'a
 const CZ=['','Restiamo sul sicuro','Un pizzico di novità','Mi lascio sorprendere','Portami lontano','Stupiscimi davvero'];
 
 /* gamification */
-const LEVELS=[{p:0,n:'In partenza'},{p:300,n:'Primo Binario'},{p:700,n:'Night Rider'},{p:1200,n:'Line Master'},{p:2000,n:'Capolinea'}];
+/* soglie tarate sul massimo reale (5.000 pt; percorso completo tipico ~3.650) */
+const LEVELS=[{p:0,n:'In partenza'},{p:300,n:'Primo Binario'},{p:1000,n:'Night Rider'},{p:2000,n:'Line Master'},{p:3500,n:'Capolinea'}];
 const GADGETS=[
  {p:300,t:'Spilla smaltata della tua stazione',d:'Nel colore della tua fermata',dig:'Badge stazione',i:'medal'},
- {p:500,t:'Portachiavi apribottiglie',d:'Uno per stazione, nel colore del suo genere',dig:'',i:'key'},
- {p:700,t:'Tote bag MetroWave',d:'Serigrafia della Linea 1',dig:'Live esclusivo',i:'bag'},
- {p:1200,t:'Poster serigrafato Linea 1',d:'Tiratura numerata 50×70',dig:'Set completi in HQ',i:'map'},
- {p:1500,t:'Cuffie MetroWave',d:'Edizione limitata · 50 pezzi',dig:'',i:'phones',soldout:true},
- {p:2000,t:'Flexi-disc “Live from Linea 1”',d:'I set migliori della notte',dig:'Badge oro Capolinea',i:'disc'},
+ {p:600,t:'Portachiavi apribottiglie',d:'Uno per stazione, nel colore del suo genere',dig:'',i:'key'},
+ {p:1000,t:'Tote bag MetroWave',d:'Serigrafia della Linea 1',dig:'Live esclusivo',i:'bag'},
+ {p:1800,t:'Poster serigrafato Linea 1',d:'Tiratura numerata 50×70',dig:'Set completi in HQ',i:'map'},
+ {p:2500,t:'Cuffie MetroWave',d:'Edizione limitata · 50 pezzi',dig:'',i:'phones',soldout:true},
+ {p:3500,t:'Flexi-disc “Live from Linea 1”',d:'I set migliori della notte',dig:'Badge oro Capolinea',i:'disc'},
 ];
 const TRAINS=[
  {id:1,name:'Vagone-palco 1',st:7,dj:'Basso Continuo',p:3.3,dir:1},
@@ -78,7 +79,7 @@ const TRAINS=[
 const S={tab:'home',stacks:{home:[{s:'home'}],search:[{s:'search'}],library:[{s:'library'}]},
   homeFilter:'tutti',phase:'pre',ticket:false,pass:null,passSel:'notte',quiz:null,qa:null,mapUnlocked:false,mapSeen:false,
   mapFam:'all',hubFam:'all',trainLayer:true,festival:false,
-  saved:new Set(),visited:new Set(),here:null,lit:null,points:0,log:[],combos:new Set(),explorer:new Set(),rides:new Set(),redeemed:new Set(),onboard:null,
+  saved:new Set(),visited:new Set(),here:null,lit:null,points:0,log:[],combos:new Set(),comboUsed:new Set(),explorer:new Set(),rides:new Set(),redeemed:new Set(),onboard:null,
   playing:false,track:{...DEFAULT_TRACK},liked:false,q:''};
 let TOPC='#121212',TOPT='#fff';
 

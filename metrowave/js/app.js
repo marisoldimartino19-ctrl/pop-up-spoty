@@ -4,7 +4,22 @@
 const phone=document.getElementById('phone'), vp=document.getElementById('vp');
 const IMMERSIVE=['scan','checked','quiz','quizcalc','result','challenge'];
 function cur(){const st=S.stacks[S.tab];return st[st.length-1]}
-function go(s,p={}){closeSheet();S.stacks[S.tab].push({s,...p});render(true)}
+function go(s,p={}){if(gameLocked(s,p))return;closeSheet();S.stacks[S.tab].push({s,...p});render(true)}
+/* GIOCO (check-in in stazione, salire sui vagoni-palco, quindi punti e gadget): la notte serve
+   il Wave Pass collegato E il quiz completato. Senza quiz compare l'avviso con "Vai al quiz". */
+function gameLocked(s,p={}){
+  if(S.phase!=='live'||s!=='scan'||p.mode==='ticket')return false;
+  if(!S.ticket){closeSheet();toast('Collega il tuo Wave Pass per giocare');go('activate');return true}
+  if(!S.quiz){needQuiz();return true}
+  return false;
+}
+function needQuiz(){
+  openSheet(`<div class="qgate" role="alertdialog" aria-labelledby="qg-t"><div class="qi">${ic('alert',{size:28,sw:2.2})}</div>
+    <b id="qg-t">Completa il quiz per giocare</b>
+    <p>Check-in, punti, vagoni-palco e gadget si sbloccano dopo il quiz di affinità: ci servono la tua stazione e la tua sfida. Sono 6 domande, 1 minuto.</p>
+    <button class="btn-green full" onclick="closeSheet();startQuiz()">${ic('compass',{size:18})} Vai al quiz</button>
+    <button class="btn-ghost full" onclick="closeSheet()">Più tardi</button></div>`);
+}
 function back(){const st=S.stacks[S.tab];if(st.length>1){st.pop();render(true)}}
 function replaceTop(s,p={}){const st=S.stacks[S.tab];if(st.length>1)st.pop();else st.length=0;st.push({s,...p});if(st[0].s!=='home'&&S.tab==='home')st.unshift({s:'home'});render(true)}
 function tab(t){if(t==='crea'){openCrea();return}if(t==='scan'){go('scan');return}if(S.tab===t)S.stacks[t]=[S.stacks[t][0]];S.tab=t;closeSheet();render(true)}
@@ -110,10 +125,12 @@ function toggleTicket(){setTicket(!S.ticket);if(!S.ticket){S.quiz=null;S.mapUnlo
 function toggleQuiz(){if(S.quiz)S.quiz=null;else{if(!S.ticket)setTicket(true);demoQuiz()}render()}
 function resetDemo(){
   if(S.phase!=='pre')setPhase('pre');
-  Object.assign(S,{ticket:false,pass:null,quiz:null,qa:null,mapUnlocked:false,mapSeen:false,homeFilter:'tutti',visited:new Set(),here:null,lit:null,points:0,combos:new Set(),explorer:new Set(),rides:new Set(),redeemed:new Set(),onboard:null,track:{...DEFAULT_TRACK},playing:false});
+  Object.assign(S,{ticket:false,pass:null,quiz:null,qa:null,mapUnlocked:false,mapSeen:false,homeFilter:'tutti',visited:new Set(),here:null,lit:null,points:0,combos:new Set(),comboUsed:new Set(),explorer:new Set(),rides:new Set(),redeemed:new Set(),onboard:null,track:{...DEFAULT_TRACK},playing:false});
   hidePopup();
 }
 function demoLive(){if(S.phase!=='live')setPhase('live');enterFestQuick();render()}
+/* scorciatoie del menu sul gioco: notte + quiz già fatto (altrimenti compare l'avviso del quiz) */
+function demoPlay(){demoLive();if(!S.quiz){demoQuiz();render()}}
 /* Selettore di stato (angolo della pagina): Prevendita ↔ Live, ognuno col suo pop-up */
 function demoPresale(){resetDemo();jump('home');showPopup('launch')}
 function demoLiveNight(){if(S.phase==='live'){S.festival=false;phone.classList.remove('fest');S.homeFilter='tutti';jump('home');showPopup('event')}else setPhase('live')}

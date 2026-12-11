@@ -359,13 +359,17 @@ wave(){
      <div class="pnext">${nx?`Ancora <b>${nx.p-S.points} pt</b> per <b>${nx.n}</b>${ng?` · prossimo gadget: ${ng.t}`:''}`:'Hai raggiunto il Capolinea. Leggenda.'}</div>
      <div class="stats"><div><b>${v}/20</b><span>STAZIONI</span></div><div><b>${q&&S.visited.has(q.challenge)?'✓':'—'}</b><span>SFIDA</span></div><div><b>${S.rides.size}</b><span>VAGONI</span></div></div>
    </div>
-   <div style="margin:14px 16px 0"><button class="btn-green full" onclick="go('scan')">${ic('qr',{size:20})} Scansiona il QR della stazione</button></div>
+   ${live&&!q?`<button class="banner deep req" onclick="startQuiz()">${ic('alert',{size:26})}<div><b>Completa il quiz per giocare</b><span>Senza quiz niente check-in, punti e gadget · 6 domande, 1 minuto</span></div>${ic('chev',{size:18})}</button>`
+     :`<div style="margin:14px 16px 0"><button class="btn-green full" onclick="go('scan')">${ic('qr',{size:20})} Scansiona il QR della stazione</button></div>`}
    <div class="sec"><h2>I tuoi timbri</h2><span class="more">${v}/20</span></div>
    <div class="stamps">${STATIONS.map(s=>{const on=S.visited.has(s.n),ch=q&&q.challenge===s.n,ref=q&&q.ref===s.n;
      return `<button class="stamp ${on?'on':''} ${ch?'ch':''}" style="${svar(s)}${on?`background:${PAPER};box-shadow:inset 0 0 0 3px ${symColor(s)};`:''}" onclick="go('station',{n:${s.n}})" title="${esc(s.name)}">${on?`<span class="ss">${sym(s.n,'100%')}</span>`:pad(s.n)}${ch?'<span class="tg">×2</span>':ref?'<span class="tg">TUA</span>':''}</button>`}).join('')}</div>
    <div class="sec"><h2>Come guadagni punti</h2></div>
-   ${[['qr','Check-in in una stazione','Scansiona il totem in banchina',100],['star','Stazione sfida','Fuori dalla comfort zone: punti ×2',200],['compass','Genere inaspettato','Affinità del quiz sotto il 30%: badge Esploratore',150],['train','Live set a bordo','Scansiona il QR nel vagone-palco',50],['route','Combo','Tre stazioni consecutive',100]]
-     .map(([i,t,d,p])=>`<div class="rw"><span class="ri">${ic(i,{size:20})}</span><div class="x"><b>${t}</b><span>${d}</span></div><span class="st">+${p}</span></div>`).join('')}
+   <div class="pnext" style="margin:0 16px 10px">Si gioca dopo il quiz di affinità. Ogni stazione si timbra una volta sola.</div>
+   ${[['qr','Check-in in una stazione','Scansiona il totem in banchina · 20 stazioni','+100'],['star','Stazione sfida','Check-in nella tua sfida: punti ×2','+200'],['compass','Genere inaspettato','Affinità del quiz sotto il 30%: bonus Esploratore sul check-in','+150'],['route','Combo','Tre stazioni consecutive · ogni stazione vale per una sola combo, max 6','+100'],['train','Live set a bordo','QR nel vagone-palco · una volta per vagone, 4 vagoni','+50']]
+     .map(([i,t,d,p])=>`<div class="rw"><span class="ri">${ic(i,{size:20})}</span><div class="x"><b>${t}</b><span>${d}</span></div><span class="st">${p}</span></div>`).join('')}
+   <div class="sec"><h2>Livelli</h2><span class="more">max 5.000 pt</span></div>
+   ${LEVELS.slice(1).map(l=>{const on=S.points>=l.p;return `<div class="rw"><span class="ri" style="${on?'background:var(--green);color:#000':''}">${ic(on?'check':'medal',{size:20,sw:on?3:2})}</span><div class="x"><b>${l.n}</b><span>${on?'Raggiunto':`Ancora ${l.p-S.points} pt`}</span></div><span class="st">${l.p.toLocaleString('it-IT')}</span></div>`}).join('')}
    <div class="sec"><h2>Gadget esclusivi</h2><button class="more" onclick="go('gadgets')">Catalogo →</button></div>
    ${GADGETS.slice(0,2).map((g,i)=>gadRow(g,i)).join('')}
    <div class="sec"><h2>Badge sul profilo</h2></div>${badgesRow()}

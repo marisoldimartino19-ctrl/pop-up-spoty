@@ -133,7 +133,8 @@ function addVisit(n){
   const g=[['Check-in '+ST(n).name,100]], q=S.quiz;
   if(q&&q.challenge===n)g.push(['Bonus sfida ×2',100]);
   else if(q&&q.aff[n]<30){g.push(['Esploratore · genere inaspettato',150]);S.explorer.add(n)}
-  for(let k=n-2;k<=n;k++){if(k>=1&&k+2<=20&&!S.combos.has(k)&&[k,k+1,k+2].every(x=>S.visited.has(x))){S.combos.add(k);g.push(['Combo 3 stazioni',100])}}
+  /* Combo: tre stazioni consecutive, terne NON sovrapposte (ogni stazione vale per una sola combo, max 6) */
+  for(let k=n-2;k<=n;k++){const t=[k,k+1,k+2];if(k>=1&&k+2<=20&&t.every(x=>S.visited.has(x)&&!S.comboUsed.has(x))){S.combos.add(k);t.forEach(x=>S.comboUsed.add(x));g.push(['Combo 3 stazioni',100]);break}}
   S.points+=g.reduce((a,x)=>a+x[1],0);
   return g;
 }
@@ -142,6 +143,7 @@ function totem(st){return `<div class="totem paper" style="box-shadow:inset 0 0 
 function simScan(n,geo){
   if(S.visited.has(n)){toast(`Hai già il timbro di ${ST(n).name}`);return}
   if(!S.ticket){toast('Collega il tuo Wave Pass per fare check-in');replaceTop('activate');return}
+  if(S.phase==='live'&&!S.quiz){needQuiz();return}
   const st=ST(n),vf=document.getElementById('vf');
   document.getElementById('totem').innerHTML=geo?`<div class="totem" style="background:#111;color:#fff;justify-content:center;gap:10px">${ic('pin',{size:64})}<div class="tn">${st.name}</div></div>`:totem(st);
   vf.classList.add('found');
@@ -184,6 +186,7 @@ function remindTrain(id){
 }
 function simTrain(id){
   if(!S.ticket){toast('Collega il tuo Wave Pass per salire a bordo');replaceTop('activate');return}
+  if(S.phase==='live'&&!S.quiz){needQuiz();return}
   const t=TRAINS.find(x=>x.id===id),s=ST(t.st),vf=document.getElementById('vf');
   document.getElementById('totem').innerHTML=`<div class="totem" style="background:${s.fill};color:${s.text}"><div class="tk">${t.name.toUpperCase()}</div><div class="qrb">${qr('TR'+id)}</div><div class="tn">A bordo</div></div>`;
   vf.classList.add('found');document.getElementById('hint').innerHTML=`${t.name} rilevato<span>Benvenuto a bordo</span>`;

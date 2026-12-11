@@ -40,7 +40,7 @@ function heroPoster(){
     <div class="hp-layer">${type}</div><div class="hp-layer hp-in" aria-hidden="true">${type}</div>
     <div class="hp-actions"><span class="hp-lockb">${ic('lock',{size:15,sw:2.6})} Disponibile il ${EVENT_LABEL}</span><button class="play" ${stop('playMix()')} aria-label="Play">${ic('play',{fill:true})}</button></div>
     <div class="pz-paper"></div></div>`;
-  const cta=p==='live'?`<button class="btn-dark" ${stop("go('map')")}>${ic('map',{size:18})} Mappa live</button>`
+  const cta=p==='live'&&!S.ticket?mainCta('btn-dark'):p==='live'?`<button class="btn-dark" ${stop("go('map')")}>${ic('map',{size:18})} Mappa live</button>`
     :p==='post'?`<button class="btn-dark" ${stop("go('recap')")}>Il tuo recap</button>`
     :S.festival?`<button class="btn-dark" ${stop('playMix()')}>${ic('play',{fill:true,size:16})} All Night Mix</button>`:mainCta('btn-dark');
   return `<div class="hp" onclick="go('hub')">
@@ -58,18 +58,8 @@ function edGrid(){
 }
 function homeMW(){
   if(S.phase==='pre') return previewBody();
-  /* MetroWave Mode: 1) Wave Pass 2) Mappa in evidenza · il quiz è un approfondimento più in basso */
-  if(S.festival) return `<div class="home-mw">${hubCtas()}
-   ${heroPoster()}
-   ${S.quiz?myRoute():''}
-   <div class="sec"><h2>Vagoni-palco</h2><span class="ed-k">(${TRAINS.length}) in corsa</span></div>
-     <div class="row">${TRAINS.map(trainCard).join('')}</div>
-   <div class="sec"><h2>Le 20 stazioni</h2><span class="ed-k">(20)</span></div>
-   ${edGrid()}
-   ${S.quiz?'':quizBanner()}
-   <div class="sec"><h2>La linea</h2></div>${mapPromo()}
-   <div class="sec"><h2>Line-up</h2></div>${lineup()}
-   <div class="sec"><h2>Info</h2></div>${infoBox()}</div>`;
+  /* Un'unica Home MetroWave, uguale entrando dal pop-up o dalla pill: locandina, poi subito il quiz
+     (necessario per giocare) o il tuo Sound Path, poi vagoni, stazioni, linea, line-up. */
   return `${heroPoster()}
    ${myRoute()}
    ${S.phase==='live'?`<div class="sec"><h2>Vagoni-palco in corsa</h2><button class="more" onclick="go('map')">Mappa →</button></div>
@@ -107,23 +97,11 @@ function previewBody(){
         <button class="pv-link" onclick="go('activate')">Hai già un biglietto? Collegalo</button>`}
   </div>`;
 }
-/* Hub MetroWave Mode: due CTA separate, in quest'ordine (a) Wave Pass (b) Mappa */
-function hubCtas(){
-  const pass=S.ticket&&S.phase==='pre'
-    ?`<button class="hcta done" onclick="go('ticket')">${ic('ticket',{size:26})}<div><b>WAVE PASS ACQUISTATO</b><span>Valido per il ${EVENT_LABEL} · si attiva la notte del festival</span></div></button>`
-    :S.ticket
-    ?`<button class="hcta done" onclick="go('wave')">${ic('check',{sw:3,size:26})}<div><b>WAVE PASS ATTIVO</b><span>Apri il tuo pass e il percorso</span></div></button>`
-    :S.phase==='live'
-    ?`<button class="hcta acid grain" onclick="go('activate')">${ic('link',{size:26})}<div><b>COLLEGA IL TUO WAVE PASS</b><span>Hai il biglietto cartaceo della metro?</span></div></button>`
-    :`<button class="hcta acid grain" onclick="go('activate')">${ic('ticket',{size:26})}<div><b>ATTIVA IL TUO WAVE PASS</b><span>Registra il biglietto e inizia il percorso</span></div></button>`;
-  return `<div class="hctas">${pass}
-    <button class="hcta map" onclick="go('map')">${ic('map',{size:26})}<div><b>ESPLORA LA MAPPA INTERATTIVA</b><span>20 stazioni e line-up della Linea 1</span></div></button></div>`;
-}
-/* Quiz di affinità come approfondimento interno: card secondaria (scura), mai in competizione con le CTA verdi */
+/* Quiz di affinità: NECESSARIO per giocare (check-in, punti, vagoni-palco, gadget). Sta subito sotto la locandina. */
 function quizBanner(){
-  return `<div class="sec"><h2>Approfondisci</h2><span class="ed-k">Opzionale</span></div><button class="banner deep" style="margin-top:0" onclick="startQuiz()">${ic('compass',{size:28})}<div><b>Scopri il tuo Vibe</b><span>Quiz di affinità · 6 domande, 1 minuto · trova la tua stazione</span></div></button>`;
+  return `<div class="sec"><h2>Prima di giocare</h2><span class="ed-k req">Obbligatorio</span></div><button class="banner deep req" style="margin-top:0" onclick="startQuiz()">${ic('compass',{size:28})}<div><b>Scopri il tuo Vibe</b><span>Quiz di affinità · 6 domande, 1 minuto · sblocca check-in, punti e gadget</span></div>${ic('chev',{size:18})}</button>`;
 }
-/* Quiz "Scopri il tuo Vibe" (Home standard): opzionale, compare solo dopo aver attivato il pass o visto la mappa */
+/* Quiz "Scopri il tuo Vibe": compare appena c'è il pass (o dopo aver visto la mappa); fatto il quiz diventa il tuo Sound Path */
 function myRoute(){
   const q=S.quiz;
   if(!q) return (S.ticket||S.mapSeen)?quizBanner():'';

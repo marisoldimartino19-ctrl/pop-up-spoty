@@ -9,20 +9,20 @@
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <!-- stili: base (token, telefono, componenti) → schermate → skin MetroWave → menu demo -->
-<link rel="stylesheet" href="css/base.css?v=20">
-<link rel="stylesheet" href="css/screens.css?v=20">
-<link rel="stylesheet" href="css/metrowave.css?v=20">
-<link rel="stylesheet" href="css/presenter.css?v=20">
+<link rel="stylesheet" href="css/base.css?v=21">
+<link rel="stylesheet" href="css/screens.css?v=21">
+<link rel="stylesheet" href="css/metrowave.css?v=21">
+<link rel="stylesheet" href="css/presenter.css?v=21">
 <!-- script classici (non moduli) così il prototipo si apre anche con doppio clic (file://). L'ordine conta. -->
-<script src="js/data.js?v=20" defer></script>
-<script src="js/icons.js?v=20" defer></script>
-<script src="js/utils.js?v=20" defer></script>
-<script src="js/symbols.js?v=20" defer></script>
-<script src="js/core.js?v=20" defer></script>
-<script src="js/components.js?v=20" defer></script>
-<script src="js/screens.js?v=20" defer></script>
-<script src="js/flows.js?v=20" defer></script>
-<script src="js/app.js?v=20" defer></script>
+<script src="js/data.js?v=21" defer></script>
+<script src="js/icons.js?v=21" defer></script>
+<script src="js/utils.js?v=21" defer></script>
+<script src="js/symbols.js?v=21" defer></script>
+<script src="js/core.js?v=21" defer></script>
+<script src="js/components.js?v=21" defer></script>
+<script src="js/screens.js?v=21" defer></script>
+<script src="js/flows.js?v=21" defer></script>
+<script src="js/app.js?v=21" defer></script>
 </head>
 <body>
 
@@ -104,11 +104,11 @@
     <button onclick="demoLiveNoPass();hidePopup();jump('home','map')"><b>Mappa bloccata</b><small>La mappa vista da chi non ha attivato il pass</small></button>
     <button onclick="resetDemo();demoLive();S.mapUnlocked=false;jump('home','map')"><b>Sblocco della mappa</b><small>Il momento in cui la mappa live si apre</small></button>
     <button onclick="demoLive();jump('home','map')"><b>Mappa live e vagoni-palco</b><small>Le 20 stazioni e i treni con i DJ in corsa</small></button>
-    <button onclick="demoLive();jump('home','scan')"><b>Check-in in stazione</b><small>Lo scanner del QR sul totem in banchina</small></button>
-    <button onclick="demoLive();jump('home','onboard',{t:1})"><b>A bordo del vagone-palco</b><small>Il live set dentro il treno</small></button>
+    <button onclick="demoPlay();jump('home','scan')"><b>Check-in in stazione</b><small>Lo scanner del QR sul totem in banchina</small></button>
+    <button onclick="demoPlay();jump('home','onboard',{t:1})"><b>A bordo del vagone-palco</b><small>Il live set dentro il treno</small></button>
   </div>
 
-  <h2><i>3</i> QUIZ · OPZIONALE</h2>
+  <h2><i>3</i> QUIZ · NECESSARIO PER GIOCARE</h2>
   <div class="jumps">
     <button onclick="resetDemo();demoLive();S.quiz=null;startQuiz()"><b>Quiz di affinità</b><small>6 domande per trovare la tua stazione</small></button>
     <button onclick="resetDemo();demoLive();jump('home','result')"><b>Risultato e sfida</b><small>La tua stazione e la stazione sfida (punti ×2)</small></button>
@@ -116,8 +116,8 @@
 
   <h2><i>4</i> PUNTI E PREMI</h2>
   <div class="jumps">
-    <button onclick="demoLive();seedVisits([15,14,13,18]);jump('home','wave')"><b>Punti e timbri</b><small>Il Wave Pass con le stazioni visitate</small></button>
-    <button onclick="demoLive();seedVisits([15,14,13,18,16,1]);jump('home','gadgets')"><b>Catalogo gadget</b><small>I premi da riscattare con i punti</small></button>
+    <button onclick="demoPlay();seedVisits([15,14,13,18]);jump('home','wave')"><b>Punti e timbri</b><small>Il Wave Pass con le stazioni visitate</small></button>
+    <button onclick="demoPlay();seedVisits([15,14,13,18,16,1]);jump('home','gadgets')"><b>Catalogo gadget</b><small>I premi da riscattare con i punti</small></button>
   </div>
 
   <h2><i>5</i> DOPO L'EVENTO</h2>
