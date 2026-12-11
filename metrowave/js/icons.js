@@ -30,6 +30,7 @@ const P={
  wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/>',
  qr:'<rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20.5 14v.01M14 20.5h.01M17.5 20.5h3v-3"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ key:'<circle cx="7.5" cy="7.5" r="4.5"/><path d="M10.7 10.7 20 20M16.5 16.5l2-2M14 14l2-2"/>',
  medal:'<circle cx="12" cy="14.5" r="5.8"/><path d="M8.6 9.8 6 3h4l2 4.5L14 3h4l-2.6 6.8"/>',
  bolt:'<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/>',
  star:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/>',
@@ -57,5 +58,5 @@ const MW_LOGO_D='M0,621.9h169.36c11.42,0,22.33-4.7,30.18-13l254.08-268.6-60.14,3
 let MW_LOGO_N=0;
 function mwLogo(h=16,cls='mwlogo'){
   const id='mwg'+(++MW_LOGO_N);
-  return `<svg class="${cls}" height="${h}" width="${(h*1412.46/802.35).toFixed(1)}" viewBox="0 0 1412.46 802.35" role="img" aria-label="Metrowave"><defs><linearGradient id="${id}" x1="-163.79" y1="43.36" x2="1729.96" y2="800.86" gradientUnits="userSpaceOnUse"><stop offset=".56" style="stop-color:var(--mw-base,#fff)"/><stop offset=".64" stop-color="#5eb563"/><stop offset=".67" stop-color="#63b768"/><stop offset=".71" stop-color="#74bf78"/><stop offset=".75" stop-color="#8fcb92"/><stop offset=".79" stop-color="#b5ddb7"/><stop offset=".84" stop-color="#e5f3e6"/><stop offset=".86" stop-color="#fff"/></linearGradient></defs><path fill="url(#${id})" d="${MW_LOGO_D}"/></svg>`;
+  return `<svg class="${cls}" height="${h}" width="${(h*1412.46/802.35).toFixed(1)}" viewBox="0 0 1412.46 802.35" role="img" aria-label="MetroWave"><defs><linearGradient id="${id}" x1="-163.79" y1="43.36" x2="1729.96" y2="800.86" gradientUnits="userSpaceOnUse"><stop offset=".56" style="stop-color:var(--mw-base,#fff)"/><stop offset=".64" stop-color="#5eb563"/><stop offset=".67" stop-color="#63b768"/><stop offset=".71" stop-color="#74bf78"/><stop offset=".75" stop-color="#8fcb92"/><stop offset=".79" stop-color="#b5ddb7"/><stop offset=".84" stop-color="#e5f3e6"/><stop offset=".86" stop-color="#fff"/></linearGradient></defs><path fill="url(#${id})" d="${MW_LOGO_D}"/></svg>`;
 }
